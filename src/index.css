@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== APP LAYOUT ===== */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #030712;
+  color: white;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Desktop: Navbar bên trái, Content bên phải */
+.app-layout.desktop {
+  flex-direction: row;
+}
+
+/* Mobile: Navbar trên/dưới, Content giữa */
+.app-layout.mobile {
+  flex-direction: column;
+}
+
+/* ===== MAIN CONTENT ===== */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-main.mobile {
+  padding-bottom: 80px; /* Tránh bottom nav che nội dung */
+}
+
+.app-content {
+  flex: 1;
+  overflow: auto;
+}
+
+/* ===== CUSTOM SCROLLBAR (Optional) ===== */
+.app-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.app-content::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+.app-content::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+.app-content::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* ===== RESET & BASE STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+#root {
+  /* Không set flex direction ở đây - để Layout component tự xử lý */
+}
