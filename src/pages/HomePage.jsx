@@ -6,7 +6,8 @@ import PersonalIfnormation from "../data/personalInfo.js";
 export const HomePage = () => {
   return (
     // CODE ĐÚNG BẠN CẦN THAY THẾ
-    <div className="flex flex-col md:flex-row items-center justify-center md:h-full text-center md:text-left p-4 md:p-0">
+    // ĐÃ SỬA
+    <div className="flex flex-col md:flex-row items-center justify-center h-full text-center md:text-left p-4 md:p-0">
       <style>{`
         @keyframes pulse-ring {
           0% { box-shadow: 0 0 0 0px rgba(59, 130, 246, 0.7); }
@@ -20,14 +21,14 @@ export const HomePage = () => {
         <img
           src={images.avatar}
           alt={PersonalIfnormation.name}
-          className="rounded-full w-40 h-40 md:w-56 md:h-56 object-cover border-4 border-blue-600 shadow-lg animate-pulse-ring"
+          className="rounded-full w-48 h-48 md:w-56 md:h-56 object-cover border-4 border-blue-600 shadow-lg animate-pulse-ring"
         />
       </div>
       <div className="max-w-2xl">
         <span className="text-lg md:text-xl font-medium text-gray-400">
           Xin chào, tôi là
         </span>
-        <h1 className="text-5xl md:text-7xl font-extrabold text-white my-3">
+        <h1 className="text-3xl md:text-7xl font-extrabold text-white my-3">
           {PersonalIfnormation.name}
         </h1>
         <h2 className="text-2xl md:text-3xl font-semibold text-blue-400 h-10">

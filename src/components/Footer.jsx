@@ -4,7 +4,7 @@ import { allIcons } from "./Icons";
 
 export const Footer = () => {
   return (
-    <footer className="w-full bg-gray-900 text-gray-500 p-6 text-center mt-12 pb-24 md:pb-6">
+    <footer className="w-full bg-gray-900 text-gray-500 p-6 text-center mt-12 pb-7 md:pb-6 hidden md:block">
       <div className="flex justify-center space-x-6 mb-4">
         <a
           href="https://www.facebook.com/angquanghoa.2024/about"

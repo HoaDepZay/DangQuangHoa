@@ -1,87 +1,93 @@
 // src/components/Navbar.jsx
-import React, { useState, useEffect } from "react";
+import React from "react"; // KHÔNG CÒN useState, useEffect
 import { allIcons } from "./Icons";
 import PersonalIfnormation from "../data/personalInfo";
+
 export const Navbar = ({ pages, activePageIndex, onNavClick }) => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  if (isMobile) {
-    // ===== MOBILE: Header + Bottom Nav =====
-    return (
-      <>
-        <header className="w-full bg-black border-b border-gray-900 p-4 sticky top-0 z-40">
-          <h1 className="text-xl font-bold text-white text-center">
-            {PersonalIfnormation.name}
-          </h1>
-        </header>
-
-        <nav className="fixed bottom-0 left-0 right-0 bg-black border-t border-gray-900 z-50">
-          <ul className="flex justify-around items-center p-2">
-            {pages.map((page, index) => {
-              const Icon = allIcons[page.icon];
-              const isActive = index === activePageIndex;
-              return (
-                <li key={page.id}>
-                  <button
-                    onClick={() => onNavClick(page.id)}
-                    className={`flex flex-col items-center p-2 rounded-lg transition-colors min-w-[60px] ${
-                      isActive
-                        ? "text-blue-500"
-                        : "text-gray-400 hover:text-gray-300"
-                    }`}
-                  >
-                    <Icon className="w-6 h-6 mb-1" />
-                    <span className="text-xs font-medium truncate w-full text-center">
-                      {page.name}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </>
-    );
-  }
-
-  // ===== DESKTOP: Sidebar =====
+  // KHÔNG CÒN LOGIC isMobile. Tailwind sẽ xử lý tất cả.
   return (
-    <nav className="w-64 bg-black border-r border-gray-900 sticky top-0 h-screen">
-      <div className="p-6">
-        <h1 className="text-2xl font-bold text-white mb-10">
-          {PersonalIfnormation.name}
+    <nav
+      className="
+      z-50 border-gray-900 bg-black
+      
+      /* === MOBILE (Mặc định) === */
+      w-full h-auto border-t
+      
+      /* === DESKTOP (Từ 'md:' trở lên) === */
+      md:w-64 md:h-screen md:p-6 md:border-t-0 md:border-r md:sticky md:top-0
+    "
+    >
+      {/* --- Tiêu đề (Sidebar Desktop) --- */}
+      <div className="hidden md:block mb-10">
+               {" "}
+        <h1 className="text-2xl font-bold text-white md:text-center">
+                    {PersonalIfnormation.name}       {" "}
         </h1>
-
-        <ul className="flex flex-col space-y-2 w-full">
-          {pages.map((page, index) => {
-            const Icon = allIcons[page.icon];
-            const isActive = index === activePageIndex;
-            return (
-              <li key={page.id}>
-                <button
-                  onClick={() => onNavClick(page.id)}
-                  className={`flex items-center space-x-3 w-full text-left px-4 py-2.5 rounded-lg transition-all duration-300 ${
-                    isActive
-                      ? "bg-red-800 text-white shadow-lg"
-                      : "text-gray-400 hover:bg-gray-800 hover:text-white"
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span className="font-medium">{page.name}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+             {" "}
       </div>
+
+      {/* --- Danh sách các liên kết --- */}
+      <ul
+        className="
+        flex items-center
+        p-1                             /* ĐÃ SỬA: p-2 -> p-1 (Làm mỏng thanh nav) */
+        flex-nowrap
+        overflow-x-auto                 /* Cho phép cuộn ngang */
+        
+        md:flex-col md:space-y-2
+        md:items-start
+        md:p-0
+        md:overflow-x-hidden
+      "
+      >
+        {pages.map((page, index) => {
+          const Icon = allIcons[page.icon];
+          const isActive = index === activePageIndex;
+
+          return (
+            <li key={page.id} className="w-auto md:w-full">
+              <button
+                onClick={() => onNavClick(page.id)}
+                className={`
+                  flex items-center rounded-lg transition-all
+                  
+                  /* === MOBILE (Mặc định) === */
+                  flex-col p-1 min-w-[70px]  /* ĐÃ SỬA: p-2 -> p-1 (Làm mỏng) */
+                  
+                  /* === DESKTOP (Từ 'md:' trở lên) === */
+                  md:flex-row md:w-full md:space-x-3 
+                  md:text-left md:px-4 md:py-2.5
+                  
+                  /* === Trạng thái Active (responsive) === */
+                  ${
+                    isActive
+                      ? "text-white bg-blue-600 md:bg-red-800 md:shadow-lg" // ĐÃ THÊM: Hiệu ứng "viên thuốc" cho mobile
+                      : "text-gray-400 hover:text-gray-300 md:hover:bg-gray-800 md:hover:text-white"
+                  }
+                `}
+              >
+                {/* --- Icon --- */}
+                <Icon
+                  className="
+                  w-5 h-5 mb-0.5  /* ĐÃ SỬA: w-6 h-6 mb-1 -> w-5 h-5 mb-0.5 (Mỏng hơn) */
+                  md:w-5 md:h-5 md:mb-0
+                "
+                />
+
+                {/* --- Tên trang --- */}
+                <span
+                  className="
+                  text-xs font-medium truncate w-full text-center
+                  md:text-base md:font-medium md:text-left
+                "
+                >
+                  {page.name}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 };
