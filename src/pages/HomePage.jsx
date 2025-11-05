@@ -1,7 +1,7 @@
 // src/pages/HomePage.jsx
 import React from "react";
 import { Typewriter } from "../components/Typewriter";
-import avatar from "../assets/Avatar.jpg";
+import { images } from "../assets";
 import PersonalIfnormation from "../data/personalInfo.js";
 export const HomePage = () => {
   return (
@@ -18,7 +18,7 @@ export const HomePage = () => {
       `}</style>
       <div className="relative mb-8 md:mb-0 md:mr-12 flex-shrink-0">
         <img
-          src={avatar}
+          src={images.avatar}
           alt={PersonalIfnormation.name}
           className="rounded-full w-40 h-40 md:w-56 md:h-56 object-cover border-4 border-blue-600 shadow-lg animate-pulse-ring"
         />
