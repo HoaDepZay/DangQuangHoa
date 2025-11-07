@@ -3,6 +3,7 @@ import React from "react";
 import { PageHeader } from "../components/PageHeader";
 import name from "../data/personalInfo.js";
 import PersonalIfnormation from "../data/personalInfo.js";
+
 export const AboutPage = () => {
   return (
     <div className="w-full">
