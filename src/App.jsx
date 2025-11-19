@@ -1,5 +1,5 @@
 // src/App.jsx
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Import Layout
@@ -53,6 +53,23 @@ export default function App() {
   const [pageIndex, setPageIndex] = useState(0);
   const [direction, setDirection] = useState(1);
 
+  // --- PHẦN CODE LOG IP (Đã thêm vào đúng vị trí) ---
+  useEffect(() => {
+    // Chỉ gọi API nếu đang chạy trên Vercel (hoặc môi trường có api/log-ip)
+    fetch("/api/log-ip")
+      .then((res) => {
+        if (res.ok) return res.json();
+        return null;
+      })
+      .then((data) => {
+        if (data) console.log("Visitor logged:", data);
+      })
+      .catch((err) => {
+        // Bỏ qua lỗi network ở localhost
+      });
+  }, []);
+  // --------------------------------------------------
+
   const activePageId = pages[pageIndex].id;
   const ActiveComponent = pages[pageIndex].component;
 
@@ -87,6 +104,7 @@ export default function App() {
       activePageIndex={pageIndex}
       onNavClick={handleNavClick}
     >
+      {/* Đã khôi phục lại phần hiển thị nội dung ở đây */}
       <div className="relative w-full h-full overflow-hidden">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
