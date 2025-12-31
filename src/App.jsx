@@ -39,12 +39,7 @@ export default function App() {
         icon: "layers",
         component: ProjectsPage,
       },
-      {
-        id: "personal",
-        name: "Góc cá nhân",
-        icon: "bike",
-        component: PersonalCornerPage,
-      },
+
       { id: "contact", name: "Liên hệ", icon: "mail", component: ContactPage },
     ],
     []

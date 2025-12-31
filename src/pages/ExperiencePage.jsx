@@ -30,7 +30,7 @@ export const ExperiencePage = () => {
 
         {/* Mục khác (ví dụ) */}
         <div className="p-6 bg-gray-900 rounded-lg shadow-lg relative">
-          <span className="absolute left-0 top-8 -translate-x-[calc(50%+1px)] bg-gray-600 w-4 h-4 rounded-full border-4 border-gray-900"></span>ddddddddddddddddddddddddddddddddd
+          <span className="absolute left-0 top-8 -translate-x-[calc(50%+1px)] bg-gray-600 w-4 h-4 rounded-full border-4 border-gray-900"></span>
           <h4 className="text-2xl font-bold text-gray-400">
             Freelance n8n Developer
           </h4>
