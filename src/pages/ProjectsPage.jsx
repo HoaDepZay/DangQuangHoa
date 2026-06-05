@@ -31,6 +31,17 @@ export const ProjectsPage = () => {
       demoUrl: "https://danghoa-erp.site/",
     },
     {
+      title: "Hạ tầng Máy chủ DevOps & Homelab",
+      description:
+        "Thiết kế và quản trị hệ thống máy chủ tự host (Self-Hosted Homelab) chạy trên nền tảng ảo hóa, tự động hóa quy trình CI/CD để triển khai nhanh ứng dụng, cấu hình phân giải tên miền bảo mật và giám sát phần cứng thời gian thực.",
+      tags: ["Proxmox", "Docker", "Nginx", "CI/CD", "Grafana"],
+      image: images.PJ_DEVOPS,
+      tech: "Proxmox VE, Ubuntu Server, Portainer, GitHub Actions, Docker Compose",
+      database: "PostgreSQL & Redis (Dockerized)",
+      host: "Self-Hosted (Mini PC Homelab)",
+      status: "Hoạt động tốt",
+    },
+    {
       title: "Hệ thống Đồng bộ Đơn hàng Đa kênh",
       description:
         "Sử dụng n8n làm trung tâm, tự động lấy đơn hàng từ Shopee, Lazada API và đồng bộ về hệ thống OMS/ERP nội bộ. Giảm 90% thời gian xử lý thủ công.",
@@ -82,10 +93,18 @@ export const ProjectsPage = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-60"></div>
                 {project.status && (
-                  <div className="absolute top-3 right-3 flex items-center gap-1.5 bg-amber-500/90 text-gray-950 font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg backdrop-blur-sm">
+                  <div className={`absolute top-3 right-3 flex items-center gap-1.5 font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg backdrop-blur-sm ${
+                    project.status === "Đang phát triển"
+                      ? "bg-amber-500/95 text-gray-950"
+                      : "bg-emerald-500/95 text-gray-950"
+                  }`}>
                     <span className="relative flex h-1.5 w-1.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-red-500"></span>
+                      <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                        project.status === "Đang phát triển" ? "bg-red-500" : "bg-emerald-400"
+                      }`}></span>
+                      <span className={`relative inline-flex rounded-full h-1.5 w-1.5 ${
+                        project.status === "Đang phát triển" ? "bg-red-500" : "bg-emerald-400"
+                      }`}></span>
                     </span>
                     {project.status}
                   </div>
@@ -129,7 +148,11 @@ export const ProjectsPage = () => {
                   {project.status && (
                     <div className="flex items-start gap-2">
                       <span className="text-amber-400 font-semibold w-24 shrink-0">Trạng thái:</span>
-                      <span className="text-amber-300 font-medium bg-amber-950/45 border border-amber-800/40 px-2 py-0.5 rounded text-[10px]">{project.status}</span>
+                      <span className={`font-semibold px-2 py-0.5 rounded text-[10px] ${
+                        project.status === "Đang phát triển"
+                          ? "text-amber-300 bg-amber-950/45 border border-amber-800/40"
+                          : "text-emerald-300 bg-emerald-950/45 border border-emerald-800/40"
+                      }`}>{project.status}</span>
                     </div>
                   )}
                 </div>
