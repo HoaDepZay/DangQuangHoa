@@ -2,14 +2,32 @@
 import React from "react";
 import { PageHeader } from "../components/PageHeader";
 import { images } from "../assets";
+
 export const ProjectsPage = () => {
   const projects = [
+    {
+      title: "Hệ thống Quản lý Đào tạo Sau Đại học",
+      description:
+        "Hệ thống quản lý toàn diện quy trình đào tạo sau đại học bao gồm quản lý thông tin học viên, quá trình học tập, xét duyệt đề tài luận văn thạc sĩ/tiến sĩ, phân công giảng viên hướng dẫn và lên lịch hội đồng bảo vệ luận văn.",
+      tags: [".NET Core", "C#", "SQL Server", "IIS", "Web API"],
+      image: images.PJ_QLSDH,
+      tech: "ASP.NET Core Web API, Entity Framework Core",
+      database: "Microsoft SQL Server (SSMS)",
+      host: "IIS Server / Docker Container",
+      downloadUrl: "https://drive.google.com/file/d/16BGyhoMteJIbOmwjUX2wN7PjASAyLqEa/view?usp=sharing",
+      downloadText: "Tải App Desktop",
+    },
     {
       title: "Hệ thống Đồng bộ Đơn hàng Đa kênh",
       description:
         "Sử dụng n8n làm trung tâm, tự động lấy đơn hàng từ Shopee, Lazada API và đồng bộ về hệ thống OMS/ERP nội bộ. Giảm 90% thời gian xử lý thủ công.",
       tags: ["n8n", "ERP", "API", "Automation"],
       image: images.PJ1,
+      tech: "n8n Workflows, Webhooks, REST API",
+      database: "PostgreSQL (n8n DB)",
+      host: "Docker container on Linux VPS",
+      downloadUrl: "#",
+      downloadText: "Tải quy trình n8n",
     },
     {
       title: "Module Báo cáo ERP Tùy chỉnh",
@@ -17,6 +35,9 @@ export const ProjectsPage = () => {
         "Xây dựng module báo cáo tài chính và kho vận tùy chỉnh trên nền tảng ERP hiện có, sử dụng SQL và React để hiển thị dữ liệu.",
       tags: ["React", "SQL", "ERP", "Data"],
       image: images.PJERP,
+      tech: "React, Node.js, Express, Chart.js",
+      database: "Microsoft SQL Server",
+      host: "IIS Server (On-Premises)",
     },
     {
       title: "Chatbot Hỗ trợ Nội bộ",
@@ -24,6 +45,9 @@ export const ProjectsPage = () => {
         "Tích hợp chatbot (qua Telegram) với n8n để truy vấn nhanh thông tin đơn hàng, tồn kho từ cơ sở dữ liệu cho nhân viên nội bộ.",
       tags: ["n8n", "Chatbot", "Telegram API"],
       image: images.PJCHATBOT,
+      tech: "n8n, Telegram Bot API, Node.js",
+      database: "Redis & SQLite",
+      host: "Linux VPS Cloud",
     },
   ];
 
@@ -34,30 +58,89 @@ export const ProjectsPage = () => {
         {projects.map((project) => (
           <div
             key={project.title}
-            className="bg-gray-900 rounded-lg overflow-hidden shadow-lg transform hover:-translate-y-2 transition-transform duration-300"
+            className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden shadow-2xl flex flex-col justify-between transform hover:-translate-y-2 transition-all duration-300"
           >
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-48 object-cover"
-            />
-            <div className="p-6">
-              <h4 className="text-xl font-semibold text-white mb-2">
-                {project.title}
-              </h4>
-              <p className="text-gray-400 mb-4 text-sm">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-2">
+            <div>
+              <div className="relative group overflow-hidden h-48 w-full bg-gray-950">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-60"></div>
+              </div>
+              
+              <div className="p-6">
+                <h4 className="text-xl font-bold text-white mb-2 tracking-wide">
+                  {project.title}
+                </h4>
+                <p className="text-gray-400 mb-4 text-sm leading-relaxed">
+                  {project.description}
+                </p>
+
+                {/* Technical Specifications */}
+                <div className="mt-4 pt-4 border-t border-gray-800/80 space-y-2.5 text-xs text-gray-300">
+                  {project.tech && (
+                    <div className="flex items-start gap-2">
+                      <span className="text-blue-400 font-semibold w-24 shrink-0">Công nghệ:</span>
+                      <span className="text-gray-400">{project.tech}</span>
+                    </div>
+                  )}
+                  {project.database && (
+                    <div className="flex items-start gap-2">
+                      <span className="text-emerald-400 font-semibold w-24 shrink-0">Cơ sở dữ liệu:</span>
+                      <span className="text-gray-400">{project.database}</span>
+                    </div>
+                  )}
+                  {project.host && (
+                    <div className="flex items-start gap-2">
+                      <span className="text-purple-400 font-semibold w-24 shrink-0">Host/Deploy:</span>
+                      <span className="text-gray-400">{project.host}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="px-6 pb-6 pt-2">
+              <div className="flex flex-wrap gap-1.5 mb-4">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-xs bg-blue-900 text-blue-300 px-2 py-1 rounded-full"
+                    className="text-[10px] bg-blue-950/80 text-blue-300 border border-blue-900/50 px-2 py-0.5 rounded-md font-medium"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
+
+              {project.downloadUrl && (
+                <div className="pt-2 border-t border-gray-800/50 flex justify-end">
+                  <a
+                    href={project.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-3.5 py-2 rounded-lg shadow-lg shadow-indigo-900/20 hover:shadow-indigo-900/35 transform hover:-translate-y-0.5 transition-all duration-200"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    {project.downloadText || "Tải mã nguồn"}
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         ))}
