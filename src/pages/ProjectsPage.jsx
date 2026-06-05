@@ -28,6 +28,7 @@ export const ProjectsPage = () => {
       database: "PostgreSQL (Prisma ORM)",
       host: "Vercel / VPS Cloud (Docker)",
       status: "Đang phát triển",
+      demoUrl: "https://danghoa-erp.site/",
     },
     {
       title: "Hệ thống Đồng bộ Đơn hàng Đa kênh",
@@ -125,6 +126,12 @@ export const ProjectsPage = () => {
                       <span className="text-gray-300 font-mono bg-amber-950/20 border border-amber-900/30 px-1.5 py-0.5 rounded text-[11px]">{project.testAccount}</span>
                     </div>
                   )}
+                  {project.status && (
+                    <div className="flex items-start gap-2">
+                      <span className="text-amber-400 font-semibold w-24 shrink-0">Trạng thái:</span>
+                      <span className="text-amber-300 font-medium bg-amber-950/45 border border-amber-800/40 px-2 py-0.5 rounded text-[10px]">{project.status}</span>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -141,31 +148,58 @@ export const ProjectsPage = () => {
                 ))}
               </div>
 
-              {project.downloadUrl && (
-                <div className="pt-2 border-t border-gray-800/50 flex justify-end">
-                  <a
-                    href={project.downloadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-3.5 py-2 rounded-lg shadow-lg shadow-indigo-900/20 hover:shadow-indigo-900/35 transform hover:-translate-y-0.5 transition-all duration-200"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="13"
-                      height="13"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+              {(project.downloadUrl || project.demoUrl) && (
+                <div className="pt-2 border-t border-gray-800/50 flex justify-end gap-2.5">
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-xs font-semibold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white px-3.5 py-2 rounded-lg shadow-lg shadow-teal-900/20 hover:shadow-teal-900/35 transform hover:-translate-y-0.5 transition-all duration-200"
                     >
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    {project.downloadText || "Tải mã nguồn"}
-                  </a>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                      Xem Demo
+                    </a>
+                  )}
+                  {project.downloadUrl && project.downloadUrl !== "#" && (
+                    <a
+                      href={project.downloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-3.5 py-2 rounded-lg shadow-lg shadow-indigo-900/20 hover:shadow-indigo-900/35 transform hover:-translate-y-0.5 transition-all duration-200"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                      </svg>
+                      {project.downloadText || "Tải mã nguồn"}
+                    </a>
+                  )}
                 </div>
               )}
             </div>
