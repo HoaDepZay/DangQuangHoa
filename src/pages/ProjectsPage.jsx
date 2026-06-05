@@ -19,6 +19,17 @@ export const ProjectsPage = () => {
       testAccount: "Username: admin | Pass: Admin123",
     },
     {
+      title: "Hệ thống Quản trị Nhân sự HUIT (HUIT ERP)",
+      description:
+        "Hệ thống quản lý nhân sự tổng thể (ERP) hỗ trợ quản lý hồ sơ nhân viên, chấm công vân tay & nhận diện khuôn mặt, tính lương tự động, đánh giá KPI tháng, khen thưởng kỷ luật và quản lý nghỉ phép.",
+      tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "Socket.io"],
+      image: images.PJ_HUIT_ERP,
+      tech: "ReactJS, TypeScript, Node.js (Express), Tailwind CSS",
+      database: "PostgreSQL (Prisma ORM)",
+      host: "Vercel / VPS Cloud (Docker)",
+      status: "Đang phát triển",
+    },
+    {
       title: "Hệ thống Đồng bộ Đơn hàng Đa kênh",
       description:
         "Sử dụng n8n làm trung tâm, tự động lấy đơn hàng từ Shopee, Lazada API và đồng bộ về hệ thống OMS/ERP nội bộ. Giảm 90% thời gian xử lý thủ công.",
@@ -69,6 +80,15 @@ export const ProjectsPage = () => {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-60"></div>
+                {project.status && (
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5 bg-amber-500/90 text-gray-950 font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg backdrop-blur-sm">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-red-500"></span>
+                    </span>
+                    {project.status}
+                  </div>
+                )}
               </div>
               
               <div className="p-6">
