@@ -16,6 +16,7 @@ export const ProjectsPage = () => {
       host: "IIS Server / Docker Container",
       downloadUrl: "https://drive.google.com/file/d/16BGyhoMteJIbOmwjUX2wN7PjASAyLqEa/view?usp=sharing",
       downloadText: "Tải App Desktop",
+      testAccount: "Username: admin | Pass: Admin123",
     },
     {
       title: "Hệ thống Đồng bộ Đơn hàng Đa kênh",
@@ -96,6 +97,12 @@ export const ProjectsPage = () => {
                     <div className="flex items-start gap-2">
                       <span className="text-purple-400 font-semibold w-24 shrink-0">Host/Deploy:</span>
                       <span className="text-gray-400">{project.host}</span>
+                    </div>
+                  )}
+                  {project.testAccount && (
+                    <div className="flex items-start gap-2">
+                      <span className="text-amber-400 font-semibold w-24 shrink-0">Tài khoản test:</span>
+                      <span className="text-gray-300 font-mono bg-amber-950/20 border border-amber-900/30 px-1.5 py-0.5 rounded text-[11px]">{project.testAccount}</span>
                     </div>
                   )}
                 </div>
