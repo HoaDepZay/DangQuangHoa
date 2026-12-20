@@ -6,6 +6,17 @@ import { images } from "../assets";
 export const ProjectsPage = () => {
   const projects = [
     {
+      title: "Warranty-Central — ERP Bán lẻ, Bảo hành & Sửa chữa Đa kênh",
+      description:
+        "Nền tảng hợp nhất POS bán lẻ, Thương mại điện tử, Bảo hành điện tử theo Serial/IMEI và Trung tâm sửa chữa & điều phối kỹ thuật viên tại nhà. Tối ưu tìm kiếm bằng Multi-Layer Cache + Meilisearch (<10ms–120ms), thanh toán VietQR realtime qua SePay Webhook + Laravel Reverb WebSocket và phân quyền động 35 quyền RBAC.",
+      tags: ["Laravel 13", "React", "TypeScript", "Meilisearch", "WebSocket"],
+      image: images.PJ_WARRANTY_CENTRAL,
+      tech: "Laravel 13, React 18, TypeScript, Inertia.js, Reverb, SePay VietQR",
+      database: "MySQL 8.4 & Meilisearch (Laravel Scout)",
+      host: "Cloudflare Tunnel / Self-Hosted (Laragon & Queue Worker)",
+      status: "Hoạt động tốt",
+    },
+    {
       title: "Hệ thống Quản lý Đào tạo Sau Đại học",
       description:
         "Hệ thống quản lý toàn diện quy trình đào tạo sau đại học bao gồm quản lý thông tin học viên, quá trình học tập, xét duyệt đề tài luận văn thạc sĩ/tiến sĩ, phân công giảng viên hướng dẫn và lên lịch hội đồng bảo vệ luận văn.",
