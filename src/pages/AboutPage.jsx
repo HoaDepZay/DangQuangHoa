@@ -1,45 +1,45 @@
 // src/pages/AboutPage.jsx
 import React from "react";
 import { PageHeader } from "../components/PageHeader";
-import name from "../data/personalInfo.js";
 import PersonalIfnormation from "../data/personalInfo.js";
 
 export const AboutPage = () => {
   return (
-    <div className="w-full">
+    <div className="w-full max-w-4xl mx-auto">
       <PageHeader title="Về Tôi" subtitle="Đam mê, Mục tiêu và Câu chuyện" />
-      <div className="space-y-8 text-gray-300 text-lg max-w-4xl">
+      <div className="space-y-6 text-zinc-300 text-base md:text-lg leading-relaxed">
         <p>
-          Chào bạn, tôi là {PersonalIfnormation.name}{" "}
-          {PersonalIfnormation.DateOfBirth}. Hiện tôi đang là sinh viên năm 2
-          chuyên ngành Kỹ thuật Phần mềm tại Đại học Công Thương TPHCM (HUIT).
+          Chào bạn, tôi là{" "}
+          <strong className="text-white">{PersonalIfnormation.name}</strong> (
+          {PersonalIfnormation.DateOfBirth}). Hiện tôi là sinh viên năm 3 chuyên
+          ngành Kỹ thuật Phần mềm tại Đại học Công Thương TPHCM (HUIT).
         </p>
         <p>
-          Tôi có một niềm đam mê lớn với việc tìm hiểu và tối ưu hóa các quy
-          trình nghiệp vụ. Đó là lý do tôi chọn dấn thân vào mảng{" "}
-          <strong className="text-blue-400">
-            ERP (Enterprise Resource Planning)
-          </strong>{" "}
-          và tự động hóa. Tôi tin rằng công nghệ là chìa khóa để giải phóng
-          doanh nghiệp khỏi các tác vụ lặp đi lặp lại, cho phép họ tập trung vào
-          sự sáng tạo và phát triển.
+          Tôi tập trung vào thiết kế và phát triển các hệ thống nghiệp vụ thực
+          tế như <strong className="text-white">ERP, POS, OMS</strong> và nền
+          tảng quản lý đa kênh trên nhiều hệ sinh thái công nghệ khác nhau
+          (Laravel, ASP.NET Core, Go, Node.js, React/TypeScript).
         </p>
         <p>
-          Với kinh nghiệm làm việc tại{" "}
-          <strong className="text-white">HELICORP</strong>, tôi đã có cơ hội
-          thực chiến với các hệ thống quản lý đơn hàng và luồng vận hành phức
-          tạp. Tôi đặc biệt tự hào về khả năng sử dụng{" "}
-          <strong className="text-white">n8n</strong> để kết nối và tự động hóa
-          luồng vận hành giữa các nền tảng bán hàng khác nhau.
+          Bên cạnh quá trình làm việc tại{" "}
+          <strong className="text-white">HELICORP</strong> với các bài toán tối
+          ưu luồng vận hành và tự động hóa bằng{" "}
+          <strong className="text-white">n8n</strong>, tôi cũng xây dựng các hệ
+          thống chú trọng tính toàn vẹn dữ liệu, hiệu năng tìm kiếm
+          (Meilisearch, Multi-Layer Cache), thanh toán realtime qua WebSocket và
+          công cụ hỗ trợ quy trình làm việc của AI Coding Agent.
         </p>
-        <h3 className="text-2xl font-semibold text-white pt-4">
-          Mục tiêu nghề nghiệp
-        </h3>
-        <p>
-          Mục tiêu của tôi là trở thành một chuyên gia về Tích hợp Hệ thống
-          (System Integrator) và Tư vấn Giải pháp (Solution Consultant), giúp
-          các doanh nghiệp SME chuyển đổi số thành công.
-        </p>
+        <div className="pt-4 border-t border-zinc-800">
+          <h3 className="text-xl font-semibold text-white mb-3">
+            Mục tiêu nghề nghiệp
+          </h3>
+          <p className="text-zinc-400">
+            Phát triển theo hướng Full-stack / System Engineer, kết hợp nền tảng
+            kỹ thuật vững chắc với tư duy nghiệp vụ để xây dựng các sản phẩm
+            phần mềm ổn định, dễ mở rộng và mang lại giá trị vận hành thực tế cho
+            doanh nghiệp.
+          </p>
+        </div>
       </div>
     </div>
   );

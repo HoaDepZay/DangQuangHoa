@@ -1,43 +1,30 @@
 // src/components/Navbar.jsx
-import React from "react"; // KHÔNG CÒN useState, useEffect
+import React from "react";
 import { allIcons } from "./Icons";
 import PersonalIfnormation from "../data/personalInfo";
 
 export const Navbar = ({ pages, activePageIndex, onNavClick }) => {
-  // KHÔNG CÒN LOGIC isMobile. Tailwind sẽ xử lý tất cả.
   return (
     <nav
       className="
-      z-50 border-gray-900 bg-black
-      
-      /* === MOBILE (Mặc định) === */
+      z-50 border-zinc-800 bg-black
       w-full h-auto border-t
-      
-      /* === DESKTOP (Từ 'md:' trở lên) === */
       md:w-64 md:h-screen md:p-6 md:border-t-0 md:border-r md:sticky md:top-0
     "
     >
-      {/* --- Tiêu đề (Sidebar Desktop) --- */}
-      <div className="hidden md:block mb-10">
-               {" "}
-        <h1 className="text-2xl font-bold text-white md:text-center">
-                    {PersonalIfnormation.name}       {" "}
+      {/* Sidebar Title (Desktop) */}
+      <div className="hidden md:block mb-10 pb-6 border-b border-zinc-900">
+        <h1 className="text-xl font-bold tracking-tight text-white">
+          {PersonalIfnormation.name}
         </h1>
-             {" "}
+        <p className="text-xs text-zinc-500 mt-1">Software &amp; ERP Engineer</p>
       </div>
 
-      {/* --- Danh sách các liên kết --- */}
+      {/* Navigation Links */}
       <ul
         className="
-        flex items-center
-        p-1                             /* ĐÃ SỬA: p-2 -> p-1 (Làm mỏng thanh nav) */
-        flex-nowrap
-        overflow-x-auto                 /* Cho phép cuộn ngang */
-        
-        md:flex-col md:space-y-2
-        md:items-start
-        md:p-0
-        md:overflow-x-hidden
+        flex items-center p-1.5 flex-nowrap overflow-x-auto gap-1
+        md:flex-col md:space-y-1.5 md:items-stretch md:p-0 md:overflow-x-hidden
       "
       >
         {pages.map((page, index) => {
@@ -49,38 +36,18 @@ export const Navbar = ({ pages, activePageIndex, onNavClick }) => {
               <button
                 onClick={() => onNavClick(page.id)}
                 className={`
-                  flex items-center rounded-lg transition-all
-                  
-                  /* === MOBILE (Mặc định) === */
-                  flex-col p-1 min-w-[70px]  /* ĐÃ SỬA: p-2 -> p-1 (Làm mỏng) */
-                  
-                  /* === DESKTOP (Từ 'md:' trở lên) === */
-                  md:flex-row md:w-full md:space-x-3 
-                  md:text-left md:px-4 md:py-2.5
-                  
-                  /* === Trạng thái Active (responsive) === */
+                  flex items-center rounded-md transition-colors duration-150
+                  flex-col px-2 py-1.5 min-w-[68px]
+                  md:flex-row md:w-full md:space-x-3 md:text-left md:px-3.5 md:py-2.5
                   ${
                     isActive
-                      ? "text-white bg-blue-600 md:bg-red-800 md:shadow-lg" // ĐÃ THÊM: Hiệu ứng "viên thuốc" cho mobile
-                      : "text-gray-400 hover:text-gray-300 md:hover:bg-gray-800 md:hover:text-white"
+                      ? "bg-white text-black font-semibold"
+                      : "text-zinc-400 hover:text-white hover:bg-zinc-900"
                   }
                 `}
               >
-                {/* --- Icon --- */}
-                <Icon
-                  className="
-                  w-5 h-5 mb-0.5  /* ĐÃ SỬA: w-6 h-6 mb-1 -> w-5 h-5 mb-0.5 (Mỏng hơn) */
-                  md:w-5 md:h-5 md:mb-0
-                "
-                />
-
-                {/* --- Tên trang --- */}
-                <span
-                  className="
-                  text-xs font-medium truncate w-full text-center
-                  md:text-base md:font-medium md:text-left
-                "
-                >
+                <Icon className="w-4 h-4 mb-0.5 md:mb-0 shrink-0" />
+                <span className="text-[11px] truncate w-full text-center md:text-sm md:text-left">
                   {page.name}
                 </span>
               </button>
