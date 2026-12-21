@@ -30,9 +30,7 @@ export const ProjectsPage = ({ onSelectProject }) => {
             {/* Timeline node */}
             <span
               className={`absolute -left-[31px] md:-left-[39px] top-1.5 w-3 h-3 rounded-full border-2 border-black transition-colors duration-200 ${
-                index === 0
-                  ? "bg-white"
-                  : "bg-zinc-600 group-hover:bg-white"
+                index === 0 ? "bg-white" : "bg-zinc-600 group-hover:bg-white"
               }`}
             />
 
@@ -60,18 +58,6 @@ export const ProjectsPage = ({ onSelectProject }) => {
                 }}
                 className="cursor-pointer bg-zinc-950/90 backdrop-blur-sm border border-zinc-800 hover:border-zinc-500 rounded-lg overflow-hidden flex flex-col lg:flex-row transition-colors duration-200 text-left"
               >
-                {/* Project Image (chỉ hiển thị nếu có ảnh thật) */}
-                {project.image && (
-                  <div className="relative overflow-hidden w-full lg:w-72 xl:w-80 h-48 lg:h-auto shrink-0 bg-black border-b lg:border-b-0 lg:border-r border-zinc-800">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300"
-                    />
-                  </div>
-                )}
-
-                {/* Project Details */}
                 <div className="flex-1 p-6 flex flex-col justify-between">
                   <div>
                     <div className="flex flex-wrap items-start justify-between gap-2 mb-2.5">
