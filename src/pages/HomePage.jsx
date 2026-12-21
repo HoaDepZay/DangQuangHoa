@@ -5,6 +5,7 @@ import { Typewriter } from "../components/Typewriter";
 import { images } from "../assets";
 import PersonalIfnormation from "../data/personalInfo.js";
 import { useLanguage } from "../context/LanguageContext";
+import { allIcons } from "../components/Icons";
 
 export const HomePage = ({ onExplore }) => {
   const { t } = useLanguage();
@@ -60,8 +61,8 @@ export const HomePage = ({ onExplore }) => {
               onClick={onExplore}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition-colors"
             >
-              {t.home.exploreBtn}
-              <span aria-hidden="true">↓</span>
+              <span>{t.home.exploreBtn}</span>
+              <allIcons.arrowDown className="w-4 h-4" />
             </button>
             <a
               href="/Dang-Quang-Hoa-CV.pdf"
@@ -69,7 +70,8 @@ export const HomePage = ({ onExplore }) => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-zinc-600 text-white text-sm font-medium hover:border-white hover:bg-zinc-900 transition-colors bg-black/50 backdrop-blur-sm"
             >
-              {t.home.cvBtn} ↗
+              <span>{t.home.cvBtn}</span>
+              <allIcons.arrowUpRight className="w-3.5 h-3.5" />
             </a>
             <a
               href="https://github.com/HoaDepZay"

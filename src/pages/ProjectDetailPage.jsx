@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { TiltCard3D } from "../components/TiltCard3D";
 import { getLocalizedProject } from "../data/projectsData";
 import { useLanguage } from "../context/LanguageContext";
+import { allIcons } from "../components/Icons";
 
 const GithubIcon = () => (
   <svg
@@ -46,7 +47,8 @@ export const ProjectDetailPage = ({ project: rawProject, onBack }) => {
           onClick={onBack}
           className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-300 hover:text-white border border-zinc-800 hover:border-white bg-zinc-950/90 px-3.5 py-2 rounded-md transition-colors"
         >
-          <span aria-hidden="true">←</span> {t.projects.backToTimeline}
+          <allIcons.arrowLeft className="w-3.5 h-3.5" />
+          <span>{t.projects.backToTimeline}</span>
         </button>
 
         <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
@@ -112,7 +114,8 @@ export const ProjectDetailPage = ({ project: rawProject, onBack }) => {
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-zinc-200 text-black px-4 py-2 rounded-md transition-colors"
               >
-                {t.projects.viewDemo}
+                <span>{t.projects.viewDemo}</span>
+                <allIcons.arrowUpRight className="w-3.5 h-3.5" />
               </a>
             )}
             {project.downloadUrl && project.downloadUrl !== "#" && (
@@ -268,7 +271,7 @@ export const ProjectDetailPage = ({ project: rawProject, onBack }) => {
                   className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-600 px-3 py-1.5 rounded transition-colors"
                 >
                   <span>{doc.name}</span>
-                  <span aria-hidden="true">↗</span>
+                  <allIcons.arrowUpRight className="w-3 h-3" />
                 </a>
               ))}
             </div>

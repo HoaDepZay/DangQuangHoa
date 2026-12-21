@@ -4,6 +4,7 @@ import { PageHeader } from "../components/PageHeader";
 import { TiltCard3D } from "../components/TiltCard3D";
 import { projectsData, getLocalizedProject } from "../data/projectsData";
 import { useLanguage } from "../context/LanguageContext";
+import { allIcons } from "../components/Icons";
 
 const GithubIcon = () => (
   <svg
@@ -160,7 +161,8 @@ export const ProjectsPage = ({ onSelectProject }) => {
                           onClick={() => onSelectProject?.(project.slug)}
                           className="flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-zinc-200 text-black px-3 py-1.5 rounded-md transition-colors"
                         >
-                          {t.projects.viewDocs}
+                          <span>{t.projects.viewDocs}</span>
+                          <allIcons.arrowRight className="w-3.5 h-3.5" />
                         </button>
 
                         {project.repos?.map((repo) => (
@@ -183,7 +185,8 @@ export const ProjectsPage = ({ onSelectProject }) => {
                             rel="noopener noreferrer"
                             className="flex items-center gap-1.5 text-xs font-medium bg-transparent hover:bg-zinc-900 text-zinc-200 hover:text-white border border-zinc-700 hover:border-white px-3 py-1.5 rounded-md transition-colors"
                           >
-                            {t.projects.demo}
+                            <span>{t.projects.demo}</span>
+                            <allIcons.arrowUpRight className="w-3.5 h-3.5" />
                           </a>
                         )}
 

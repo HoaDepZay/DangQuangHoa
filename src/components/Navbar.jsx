@@ -2,6 +2,7 @@
 import React from "react";
 import PersonalIfnormation from "../data/personalInfo";
 import { useLanguage } from "../context/LanguageContext";
+import { allIcons } from "./Icons";
 
 export const Navbar = ({
   chapters,
@@ -58,9 +59,10 @@ export const Navbar = ({
             href="/Dang-Quang-Hoa-CV.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center px-2.5 py-1 text-[11px] font-mono border border-zinc-700 hover:border-white text-zinc-200 hover:text-white rounded transition-colors shrink-0"
+            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono border border-zinc-700 hover:border-white text-zinc-200 hover:text-white rounded transition-colors shrink-0"
           >
-            CV ↗
+            <span>CV</span>
+            <allIcons.arrowUpRight className="w-3 h-3" />
           </a>
 
           {/* Language Switcher (VI / EN) */}
