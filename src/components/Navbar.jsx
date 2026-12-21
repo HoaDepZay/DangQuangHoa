@@ -1,60 +1,54 @@
 // src/components/Navbar.jsx
 import React from "react";
-import { allIcons } from "./Icons";
 import PersonalIfnormation from "../data/personalInfo";
 
-export const Navbar = ({ pages, activePageIndex, onNavClick }) => {
+export const Navbar = ({
+  chapters,
+  activeChapterId,
+  scrollPercent,
+  onNavClick,
+}) => {
   return (
-    <nav
-      className="
-      z-50 border-zinc-800 bg-black
-      w-full h-auto border-t
-      md:w-64 md:h-screen md:p-6 md:border-t-0 md:border-r md:sticky md:top-0
-    "
-    >
-      {/* Sidebar Title (Desktop) */}
-      <div className="hidden md:block mb-10 pb-6 border-b border-zinc-900">
-        <h1 className="text-xl font-bold tracking-tight text-white">
-          {PersonalIfnormation.name}
-        </h1>
-        <p className="text-xs text-zinc-500 mt-1">Software &amp; ERP Engineer</p>
+    <header className="fixed top-0 left-0 right-0 z-50 bg-black/75 backdrop-blur-md border-b border-zinc-800/80">
+      {/* Top 1px scroll progress bar */}
+      <div className="w-full h-[2px] bg-zinc-900">
+        <div
+          className="h-full bg-white transition-[width] duration-75"
+          style={{ width: `${scrollPercent}%` }}
+        />
       </div>
 
-      {/* Navigation Links */}
-      <ul
-        className="
-        flex items-center p-1.5 flex-nowrap overflow-x-auto gap-1
-        md:flex-col md:space-y-1.5 md:items-stretch md:p-0 md:overflow-x-hidden
-      "
-      >
-        {pages.map((page, index) => {
-          const Icon = allIcons[page.icon];
-          const isActive = index === activePageIndex;
+      <nav className="max-w-6xl mx-auto px-4 md:px-8 h-14 flex items-center justify-between gap-4">
+        <button
+          onClick={() => onNavClick("home")}
+          className="text-sm md:text-base font-bold tracking-tight text-white hover:text-zinc-300 transition-colors shrink-0"
+        >
+          {PersonalIfnormation.name}
+        </button>
 
-          return (
-            <li key={page.id} className="w-auto md:w-full">
-              <button
-                onClick={() => onNavClick(page.id)}
-                className={`
-                  flex items-center rounded-md transition-colors duration-150
-                  flex-col px-2 py-1.5 min-w-[68px]
-                  md:flex-row md:w-full md:space-x-3 md:text-left md:px-3.5 md:py-2.5
-                  ${
+        <ul className="flex items-center gap-1 md:gap-2 overflow-x-auto no-scrollbar">
+          {chapters.map((ch) => {
+            const isActive = ch.id === activeChapterId;
+            return (
+              <li key={ch.id} className="shrink-0">
+                <button
+                  onClick={() => onNavClick(ch.id)}
+                  className={`px-2.5 py-1.5 rounded text-xs font-medium transition-colors ${
                     isActive
                       ? "bg-white text-black font-semibold"
                       : "text-zinc-400 hover:text-white hover:bg-zinc-900"
-                  }
-                `}
-              >
-                <Icon className="w-4 h-4 mb-0.5 md:mb-0 shrink-0" />
-                <span className="text-[11px] truncate w-full text-center md:text-sm md:text-left">
-                  {page.name}
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+                  }`}
+                >
+                  <span className="hidden sm:inline font-mono text-[10px] mr-1.5 opacity-60">
+                    {ch.num}
+                  </span>
+                  {ch.name}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </header>
   );
 };

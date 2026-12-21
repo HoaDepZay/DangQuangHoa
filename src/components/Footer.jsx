@@ -5,7 +5,7 @@ import PersonalIfnormation from "../data/personalInfo";
 
 export const Footer = () => {
   return (
-    <footer className="w-full bg-black border-t border-zinc-900 text-zinc-500 p-6 text-center mt-12 hidden md:block">
+    <footer className="relative z-10 w-full bg-black/80 backdrop-blur-sm border-t border-zinc-900 text-zinc-500 p-6 text-center">
       <div className="flex justify-center space-x-6 mb-3">
         <a
           href="https://www.facebook.com/angquanghoa.2024/about"
@@ -30,9 +30,9 @@ export const Footer = () => {
           <allIcons.mail className="w-5 h-5" />
         </a>
       </div>
-      <p className="text-xs">
-        &copy; {new Date().getFullYear()} {PersonalIfnormation.name}. All rights
-        reserved.
+      <p className="text-xs font-mono">
+        &copy; {new Date().getFullYear()} {PersonalIfnormation.name}. Built with
+        React &amp; Three.js.
       </p>
     </footer>
   );

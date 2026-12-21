@@ -1,6 +1,7 @@
 // src/pages/SkillsPage.jsx
 import React from "react";
 import { PageHeader } from "../components/PageHeader";
+import { TiltCard3D } from "../components/TiltCard3D";
 import { allIcons } from "../components/Icons";
 
 export const SkillsPage = () => {
@@ -65,24 +66,23 @@ export const SkillsPage = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
         {skillGroups.map((group) => (
-          <div
-            key={group.title}
-            className="bg-zinc-950 border border-zinc-800 rounded-lg p-6"
-          >
-            <h3 className="text-base font-semibold text-white mb-4 pb-2 border-b border-zinc-900">
-              {group.title}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <span
-                  key={item}
-                  className="text-xs font-mono bg-zinc-900 text-zinc-200 border border-zinc-800 px-2.5 py-1.5 rounded"
-                >
-                  {item}
-                </span>
-              ))}
+          <TiltCard3D key={group.title} maxTilt={5} className="rounded-lg">
+            <div className="bg-zinc-950/90 backdrop-blur-sm border border-zinc-800 hover:border-zinc-600 rounded-lg p-6 h-full transition-colors">
+              <h3 className="text-base font-semibold text-white mb-4 pb-2 border-b border-zinc-900">
+                {group.title}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="text-xs font-mono bg-zinc-900 text-zinc-200 border border-zinc-800 px-2.5 py-1.5 rounded"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          </TiltCard3D>
         ))}
       </div>
 

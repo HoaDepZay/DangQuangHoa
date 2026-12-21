@@ -1,26 +1,37 @@
 // src/pages/HomePage.jsx
 import React from "react";
+import { motion } from "framer-motion";
 import { Typewriter } from "../components/Typewriter";
 import { images } from "../assets";
 import PersonalIfnormation from "../data/personalInfo.js";
 
-export const HomePage = () => {
+export const HomePage = ({ onExplore }) => {
   return (
-    <div className="flex flex-col md:flex-row items-center justify-center h-full text-center md:text-left p-4 md:p-0">
-      <div className="relative mb-8 md:mb-0 md:mr-12 flex-shrink-0">
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-col md:flex-row items-center justify-center max-w-5xl w-full text-center md:text-left py-12"
+    >
+      <div className="relative mb-8 md:mb-0 md:mr-14 flex-shrink-0">
         <img
           src={images.avatar}
           alt={PersonalIfnormation.name}
-          className="rounded-full w-44 h-44 md:w-52 md:h-52 object-cover border border-zinc-700 grayscale-[15%] hover:grayscale-0 transition-all duration-300"
+          className="rounded-full w-44 h-44 md:w-56 md:h-56 object-cover border border-zinc-700 grayscale-[15%] hover:grayscale-0 transition-all duration-300 shadow-2xl"
         />
       </div>
+
       <div className="max-w-2xl">
-        <span className="text-sm uppercase tracking-widest font-medium text-zinc-500">
-          Xin chào, tôi là
-        </span>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white my-3">
+        <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.2em] text-zinc-400 mb-3">
+          <span className="text-white font-semibold">Chapter 01</span>
+          <span className="w-6 h-[1px] bg-zinc-700" />
+          <span>Prologue</span>
+        </div>
+
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white my-2">
           {PersonalIfnormation.name}
         </h1>
+
         <h2 className="text-xl md:text-2xl font-medium text-zinc-300 h-9 font-mono">
           <Typewriter
             texts={[
@@ -31,12 +42,33 @@ export const HomePage = () => {
             ]}
           />
         </h2>
-        <p className="text-zinc-400 mt-5 text-base md:text-lg leading-relaxed">
+
+        <p className="text-zinc-300 mt-5 text-base md:text-lg leading-relaxed">
           Sinh viên năm 3 ngành Công nghệ Thông tin (CNPM) tại Đại học Công
           Thương TPHCM (HUIT). Tập trung xây dựng hệ thống phần mềm quản trị
           (ERP/POS), backend hiệu năng cao và tự động hóa quy trình vận hành.
         </p>
+
+        {onExplore && (
+          <div className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-4">
+            <button
+              onClick={onExplore}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition-colors"
+            >
+              Khám phá hành trình
+              <span aria-hidden="true">↓</span>
+            </button>
+            <a
+              href="https://github.com/HoaDepZay"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-zinc-700 text-zinc-200 text-sm font-medium hover:border-white hover:text-white transition-colors bg-black/50 backdrop-blur-sm"
+            >
+              GitHub Profile
+            </a>
+          </div>
+        )}
       </div>
-    </div>
+    </motion.div>
   );
 };
