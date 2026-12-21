@@ -14,6 +14,7 @@ export const translations = {
       bio: "Sinh viên năm 3 ngành Công nghệ Thông tin (CNPM) tại Đại học Công Thương TPHCM (HUIT). Tập trung xây dựng hệ thống phần mềm quản trị (ERP/POS), backend hiệu năng cao và tự động hóa quy trình vận hành.",
       exploreBtn: "Khám phá hành trình",
       githubBtn: "GitHub Profile",
+      cvBtn: "Xem / Tải CV (PDF)",
     },
     about: {
       title: "Về Tôi",
@@ -181,6 +182,7 @@ export const translations = {
       bio: "Junior Software Engineering student at Ho Chi Minh City University of Industry and Trade (HUIT). Focused on building enterprise management systems (ERP/POS), high-performance backends, and business workflow automation.",
       exploreBtn: "Explore my journey",
       githubBtn: "GitHub Profile",
+      cvBtn: "View / Download CV (PDF)",
     },
     about: {
       title: "About Me",

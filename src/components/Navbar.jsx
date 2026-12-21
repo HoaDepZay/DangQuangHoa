@@ -53,6 +53,16 @@ export const Navbar = ({
             })}
           </ul>
 
+          {/* CV Link */}
+          <a
+            href="/Dang-Quang-Hoa-CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center px-2.5 py-1 text-[11px] font-mono border border-zinc-700 hover:border-white text-zinc-200 hover:text-white rounded transition-colors shrink-0"
+          >
+            CV ↗
+          </a>
+
           {/* Language Switcher (VI / EN) */}
           <div
             role="group"

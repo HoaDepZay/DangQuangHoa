@@ -64,6 +64,14 @@ export const HomePage = ({ onExplore }) => {
               <span aria-hidden="true">↓</span>
             </button>
             <a
+              href="/Dang-Quang-Hoa-CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-zinc-600 text-white text-sm font-medium hover:border-white hover:bg-zinc-900 transition-colors bg-black/50 backdrop-blur-sm"
+            >
+              {t.home.cvBtn} ↗
+            </a>
+            <a
               href="https://github.com/HoaDepZay"
               target="_blank"
               rel="noopener noreferrer"
