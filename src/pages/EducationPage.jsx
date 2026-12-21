@@ -2,44 +2,49 @@
 import React from "react";
 import { PageHeader } from "../components/PageHeader";
 import { allIcons } from "../components/Icons";
+import { useLanguage } from "../context/LanguageContext";
 
 export const EducationPage = () => {
+  const { t } = useLanguage();
+
   return (
     <div className="w-full max-w-5xl mx-auto">
-      <PageHeader
-        title="Học Vấn & Chứng Chỉ"
-        subtitle="Nền tảng kiến thức của tôi"
-      />
+      <PageHeader title={t.education.title} subtitle={t.education.subtitle} />
 
-      {/* Học Vấn */}
+      {/* Education */}
       <div className="mb-12">
-        <h3 className="text-xl font-semibold text-white mb-6">Học Vấn</h3>
+        <h3 className="text-xl font-semibold text-white mb-6">
+          {t.education.eduHeading}
+        </h3>
         <div className="relative pl-8 border-l border-zinc-800">
           <div className="mb-8 p-6 bg-zinc-950 border border-zinc-800 rounded-lg relative">
             <span className="absolute left-0 top-8 -translate-x-[calc(50%+1px)] bg-white w-3 h-3 rounded-full border-2 border-black"></span>
             <h4 className="text-xl font-bold text-white">
-              Đại học Công Thương TPHCM (HUIT)
+              {t.education.school}
             </h4>
             <p className="text-zinc-400 text-sm font-mono my-2">
-              2024 - 2028 (Sinh viên năm 3)
+              {t.education.period}
             </p>
             <p className="text-zinc-300 text-sm md:text-base">
-              <span className="font-semibold text-white">Chuyên ngành:</span> Kỹ
-              thuật Phần mềm (Công nghệ Phần mềm)
+              <span className="font-semibold text-white">
+                {t.education.majorLabel}
+              </span>{" "}
+              {t.education.majorValue}
             </p>
             <p className="text-zinc-400 text-sm md:text-base mt-2">
-              <span className="font-semibold text-white">Trọng tâm:</span> Kiến
-              trúc phần mềm phân tầng, tối ưu hóa cơ sở dữ liệu và phát triển hệ
-              thống thông tin doanh nghiệp.
+              <span className="font-semibold text-white">
+                {t.education.focusLabel}
+              </span>{" "}
+              {t.education.focusValue}
             </p>
           </div>
         </div>
       </div>
 
-      {/* Chứng chỉ */}
+      {/* Certifications */}
       <div>
         <h3 className="text-xl font-semibold text-white mb-6">
-          Chứng Chỉ &amp; Khóa Học
+          {t.education.certHeading}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-zinc-950 border border-zinc-800 p-5 rounded-lg flex items-center space-x-4">

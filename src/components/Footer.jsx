@@ -2,8 +2,11 @@
 import React from "react";
 import { allIcons } from "./Icons";
 import PersonalIfnormation from "../data/personalInfo";
+import { useLanguage } from "../context/LanguageContext";
 
 export const Footer = () => {
+  const { t } = useLanguage();
+
   return (
     <footer className="relative z-10 w-full bg-black/80 backdrop-blur-sm border-t border-zinc-900 text-zinc-500 p-6 text-center">
       <div className="flex justify-center space-x-6 mb-3">
@@ -31,8 +34,8 @@ export const Footer = () => {
         </a>
       </div>
       <p className="text-xs font-mono">
-        &copy; {new Date().getFullYear()} {PersonalIfnormation.name}. Built with
-        React &amp; Three.js.
+        &copy; {new Date().getFullYear()} {PersonalIfnormation.name}.{" "}
+        {t.footer.builtWith}
       </p>
     </footer>
   );

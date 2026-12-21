@@ -3,11 +3,14 @@ import React from "react";
 import { PageHeader } from "../components/PageHeader";
 import { TiltCard3D } from "../components/TiltCard3D";
 import { allIcons } from "../components/Icons";
+import { useLanguage } from "../context/LanguageContext";
 
 export const ContactPage = () => {
+  const { t } = useLanguage();
+
   return (
     <div className="w-full max-w-5xl mx-auto">
-      <PageHeader title="Liên Hệ" subtitle="Hãy kết nối với tôi" />
+      <PageHeader title={t.contact.title} subtitle={t.contact.subtitle} />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
         <TiltCard3D maxTilt={6} className="rounded-lg">
           <a
@@ -18,7 +21,7 @@ export const ContactPage = () => {
           >
             <allIcons.facebook className="w-10 h-10 text-white mx-auto mb-4" />
             <h4 className="text-lg font-semibold text-white mb-1">Facebook</h4>
-            <p className="text-sm text-zinc-400">Xem hồ sơ cá nhân</p>
+            <p className="text-sm text-zinc-400">{t.contact.facebookDesc}</p>
           </a>
         </TiltCard3D>
 
@@ -31,7 +34,7 @@ export const ContactPage = () => {
           >
             <allIcons.github className="w-10 h-10 text-white mx-auto mb-4" />
             <h4 className="text-lg font-semibold text-white mb-1">GitHub</h4>
-            <p className="text-sm text-zinc-400">Xem các dự án của tôi</p>
+            <p className="text-sm text-zinc-400">{t.contact.githubDesc}</p>
           </a>
         </TiltCard3D>
 

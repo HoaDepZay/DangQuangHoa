@@ -2,7 +2,8 @@
 import React from "react";
 import { PageHeader } from "../components/PageHeader";
 import { TiltCard3D } from "../components/TiltCard3D";
-import { projectsData } from "../data/projectsData";
+import { projectsData, getLocalizedProject } from "../data/projectsData";
+import { useLanguage } from "../context/LanguageContext";
 
 const GithubIcon = () => (
   <svg
@@ -17,177 +18,193 @@ const GithubIcon = () => (
 );
 
 export const ProjectsPage = ({ onSelectProject }) => {
+  const { lang, t } = useLanguage();
+
   return (
     <div className="w-full max-w-5xl mx-auto pb-8">
-      <PageHeader
-        title="Dự Án"
-        subtitle="Hành trình phát triển sản phẩm theo dòng thời gian — nhấn vào từng dự án để xem tài liệu chi tiết"
-      />
+      <PageHeader title={t.projects.title} subtitle={t.projects.subtitle} />
 
       <div className="relative pl-6 md:pl-8 border-l border-zinc-800 space-y-10">
-        {projectsData.map((project, index) => (
-          <div key={project.slug} className="relative group">
-            {/* Timeline node */}
-            <span
-              className={`absolute -left-[31px] md:-left-[39px] top-1.5 w-3 h-3 rounded-full border-2 border-black transition-colors duration-200 ${
-                index === 0 ? "bg-white" : "bg-zinc-600 group-hover:bg-white"
-              }`}
-            />
+        {projectsData.map((rawProject, index) => {
+          const project = getLocalizedProject(rawProject, lang);
+          const statusText =
+            project.statusKey === "inProgress"
+              ? t.projects.statusInProgress
+              : project.statusKey === "active"
+              ? t.projects.statusActive
+              : null;
 
-            {/* Timeline date header */}
-            <div className="flex flex-wrap items-center gap-3 mb-3">
-              <span className="inline-flex items-center text-xs font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded bg-zinc-900 text-white border border-zinc-700 font-mono">
-                {project.period}
-              </span>
-              <span className="text-xs text-zinc-500 font-mono">
-                {project.exactDates}
-              </span>
-            </div>
+          return (
+            <div key={project.slug} className="relative group">
+              <span
+                className={`absolute -left-[31px] md:-left-[39px] top-1.5 w-3 h-3 rounded-full border-2 border-black transition-colors duration-200 ${
+                  index === 0
+                    ? "bg-white"
+                    : "bg-zinc-600 group-hover:bg-white"
+                }`}
+              />
 
-            {/* Project Card */}
-            <TiltCard3D maxTilt={4} className="rounded-lg">
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={() => onSelectProject?.(project.slug)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onSelectProject?.(project.slug);
-                  }
-                }}
-                className="cursor-pointer bg-zinc-950/90 backdrop-blur-sm border border-zinc-800 hover:border-zinc-500 rounded-lg overflow-hidden flex flex-col lg:flex-row transition-colors duration-200 text-left"
-              >
-                <div className="flex-1 p-6 flex flex-col justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-start justify-between gap-2 mb-2.5">
-                      <h4 className="text-lg md:text-xl font-bold text-white tracking-tight group-hover:underline decoration-zinc-500 underline-offset-4">
-                        {project.title}
-                      </h4>
-                      {project.status && (
-                        <span
-                          className={`text-[11px] font-medium px-2.5 py-0.5 rounded border shrink-0 ${
-                            project.status === "Đang phát triển"
-                              ? "border-zinc-700 text-zinc-300 bg-zinc-900"
-                              : "border-zinc-600 text-white bg-zinc-900"
-                          }`}
-                        >
-                          {project.status}
-                        </span>
-                      )}
+              <div className="flex flex-wrap items-center gap-3 mb-3">
+                <span className="inline-flex items-center text-xs font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded bg-zinc-900 text-white border border-zinc-700 font-mono">
+                  {project.period}
+                </span>
+                <span className="text-xs text-zinc-500 font-mono">
+                  {project.exactDates}
+                </span>
+              </div>
+
+              <TiltCard3D maxTilt={4} className="rounded-lg">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onSelectProject?.(project.slug)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      onSelectProject?.(project.slug);
+                    }
+                  }}
+                  className="cursor-pointer bg-zinc-950/90 backdrop-blur-sm border border-zinc-800 hover:border-zinc-500 rounded-lg overflow-hidden flex flex-col lg:flex-row transition-colors duration-200 text-left"
+                >
+                  {project.image && (
+                    <div className="relative overflow-hidden w-full lg:w-72 xl:w-80 h-48 lg:h-auto shrink-0 bg-black border-b lg:border-b-0 lg:border-r border-zinc-800">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300"
+                      />
+                    </div>
+                  )}
+
+                  <div className="flex-1 p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-start justify-between gap-2 mb-2.5">
+                        <h4 className="text-lg md:text-xl font-bold text-white tracking-tight group-hover:underline decoration-zinc-500 underline-offset-4">
+                          {project.title}
+                        </h4>
+                        {statusText && (
+                          <span
+                            className={`text-[11px] font-medium px-2.5 py-0.5 rounded border shrink-0 ${
+                              project.statusKey === "inProgress"
+                                ? "border-zinc-700 text-zinc-300 bg-zinc-900"
+                                : "border-zinc-600 text-white bg-zinc-900"
+                            }`}
+                          >
+                            {statusText}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="text-zinc-400 mb-4 text-sm leading-relaxed">
+                        {project.description}
+                      </p>
+
+                      <div className="mt-4 pt-4 border-t border-zinc-900 space-y-1.5 text-xs">
+                        {project.tech && (
+                          <div className="flex items-start gap-2">
+                            <span className="text-zinc-500 font-medium w-28 shrink-0">
+                              {t.projects.techLabel}
+                            </span>
+                            <span className="text-zinc-300">{project.tech}</span>
+                          </div>
+                        )}
+                        {project.database && (
+                          <div className="flex items-start gap-2">
+                            <span className="text-zinc-500 font-medium w-28 shrink-0">
+                              {t.projects.dbLabel}
+                            </span>
+                            <span className="text-zinc-300">
+                              {project.database}
+                            </span>
+                          </div>
+                        )}
+                        {project.host && (
+                          <div className="flex items-start gap-2">
+                            <span className="text-zinc-500 font-medium w-28 shrink-0">
+                              {t.projects.hostLabel}
+                            </span>
+                            <span className="text-zinc-300">{project.host}</span>
+                          </div>
+                        )}
+                        {project.testAccount && (
+                          <div className="flex items-start gap-2">
+                            <span className="text-zinc-500 font-medium w-28 shrink-0">
+                              {t.projects.testAccountLabel}
+                            </span>
+                            <span className="text-zinc-200 font-mono bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded text-[11px]">
+                              {project.testAccount}
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    <p className="text-zinc-400 mb-4 text-sm leading-relaxed">
-                      {project.description}
-                    </p>
+                    <div className="mt-5 pt-4 border-t border-zinc-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-[11px] bg-zinc-900 text-zinc-300 border border-zinc-800 px-2 py-0.5 rounded font-mono"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
 
-                    {/* Technical Specifications */}
-                    <div className="mt-4 pt-4 border-t border-zinc-900 space-y-1.5 text-xs">
-                      {project.tech && (
-                        <div className="flex items-start gap-2">
-                          <span className="text-zinc-500 font-medium w-28 shrink-0">
-                            Công nghệ:
-                          </span>
-                          <span className="text-zinc-300">{project.tech}</span>
-                        </div>
-                      )}
-                      {project.database && (
-                        <div className="flex items-start gap-2">
-                          <span className="text-zinc-500 font-medium w-28 shrink-0">
-                            Cơ sở dữ liệu:
-                          </span>
-                          <span className="text-zinc-300">
-                            {project.database}
-                          </span>
-                        </div>
-                      )}
-                      {project.host && (
-                        <div className="flex items-start gap-2">
-                          <span className="text-zinc-500 font-medium w-28 shrink-0">
-                            Host/Deploy:
-                          </span>
-                          <span className="text-zinc-300">{project.host}</span>
-                        </div>
-                      )}
-                      {project.testAccount && (
-                        <div className="flex items-start gap-2">
-                          <span className="text-zinc-500 font-medium w-28 shrink-0">
-                            Tài khoản test:
-                          </span>
-                          <span className="text-zinc-200 font-mono bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded text-[11px]">
-                            {project.testAccount}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Tags & Actions */}
-                  <div className="mt-5 pt-4 border-t border-zinc-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[11px] bg-zinc-900 text-zinc-300 border border-zinc-800 px-2 py-0.5 rounded font-mono"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div
-                      className="flex flex-wrap items-center gap-2 shrink-0"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject?.(project.slug)}
-                        className="flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-zinc-200 text-black px-3 py-1.5 rounded-md transition-colors"
+                      <div
+                        className="flex flex-wrap items-center gap-2 shrink-0"
+                        onClick={(e) => e.stopPropagation()}
                       >
-                        Xem Docs →
-                      </button>
-
-                      {project.repos?.map((repo) => (
-                        <a
-                          key={repo.url}
-                          href={repo.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 text-xs font-medium bg-transparent hover:bg-zinc-900 text-zinc-200 hover:text-white border border-zinc-700 hover:border-white px-3 py-1.5 rounded-md transition-colors"
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject?.(project.slug)}
+                          className="flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-zinc-200 text-black px-3 py-1.5 rounded-md transition-colors"
                         >
-                          <GithubIcon />
-                          {repo.label}
-                        </a>
-                      ))}
+                          {t.projects.viewDocs}
+                        </button>
 
-                      {project.demoUrl && (
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 text-xs font-medium bg-transparent hover:bg-zinc-900 text-zinc-200 hover:text-white border border-zinc-700 hover:border-white px-3 py-1.5 rounded-md transition-colors"
-                        >
-                          Demo ↗
-                        </a>
-                      )}
+                        {project.repos?.map((repo) => (
+                          <a
+                            key={repo.url}
+                            href={repo.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-xs font-medium bg-transparent hover:bg-zinc-900 text-zinc-200 hover:text-white border border-zinc-700 hover:border-white px-3 py-1.5 rounded-md transition-colors"
+                          >
+                            <GithubIcon />
+                            {repo.label}
+                          </a>
+                        ))}
 
-                      {project.downloadUrl && project.downloadUrl !== "#" && (
-                        <a
-                          href={project.downloadUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 text-xs font-medium bg-transparent hover:bg-zinc-900 text-zinc-200 hover:text-white border border-zinc-700 hover:border-white px-3 py-1.5 rounded-md transition-colors"
-                        >
-                          {project.downloadText || "Tải mã nguồn"}
-                        </a>
-                      )}
+                        {project.demoUrl && (
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-xs font-medium bg-transparent hover:bg-zinc-900 text-zinc-200 hover:text-white border border-zinc-700 hover:border-white px-3 py-1.5 rounded-md transition-colors"
+                          >
+                            {t.projects.demo}
+                          </a>
+                        )}
+
+                        {project.downloadUrl && project.downloadUrl !== "#" && (
+                          <a
+                            href={project.downloadUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-xs font-medium bg-transparent hover:bg-zinc-900 text-zinc-200 hover:text-white border border-zinc-700 hover:border-white px-3 py-1.5 rounded-md transition-colors"
+                          >
+                            {project.downloadText || t.projects.downloadDefault}
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </TiltCard3D>
-          </div>
-        ))}
+              </TiltCard3D>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

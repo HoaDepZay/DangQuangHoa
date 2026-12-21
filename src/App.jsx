@@ -13,6 +13,7 @@ import { ProjectsPage } from "./pages/ProjectsPage";
 import { ProjectDetailPage } from "./pages/ProjectDetailPage";
 import { ContactPage } from "./pages/ContactPage";
 import { projectsData } from "./data/projectsData";
+import { useLanguage } from "./context/LanguageContext";
 
 const getSlugFromHash = () => {
   const hash = window.location.hash;
@@ -23,16 +24,18 @@ const getSlugFromHash = () => {
 };
 
 export default function App() {
+  const { t } = useLanguage();
+
   const chapters = useMemo(
     () => [
-      { id: "home", num: "01", label: "Prologue", name: "Trang chủ" },
-      { id: "about", num: "02", label: "Philosophy", name: "Về tôi" },
-      { id: "journey", num: "03", label: "Foundation", name: "Hành trình" },
-      { id: "skills", num: "04", label: "Craft & Stack", name: "Kỹ năng" },
-      { id: "projects", num: "05", label: "Chronicles", name: "Dự án" },
-      { id: "contact", num: "06", label: "Epilogue", name: "Liên hệ" },
+      { id: "home", num: "01", label: t.chapters.home.label, name: t.chapters.home.name },
+      { id: "about", num: "02", label: t.chapters.about.label, name: t.chapters.about.name },
+      { id: "journey", num: "03", label: t.chapters.journey.label, name: t.chapters.journey.name },
+      { id: "skills", num: "04", label: t.chapters.skills.label, name: t.chapters.skills.name },
+      { id: "projects", num: "05", label: t.chapters.projects.label, name: t.chapters.projects.name },
+      { id: "contact", num: "06", label: t.chapters.contact.label, name: t.chapters.contact.name },
     ],
-    []
+    [t]
   );
 
   const [activeChapterId, setActiveChapterId] = useState("home");
@@ -45,7 +48,6 @@ export default function App() {
     [selectedProjectSlug]
   );
 
-  // Sync browser Back/Forward hash navigation
   useEffect(() => {
     const onHashChange = () => {
       setSelectedProjectSlug(getSlugFromHash());
@@ -54,7 +56,6 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  // Visitor IP log (Vercel)
   useEffect(() => {
     fetch("/api/log-ip")
       .then((res) => (res.ok ? res.json() : null))
@@ -64,7 +65,6 @@ export default function App() {
       .catch(() => {});
   }, []);
 
-  // Track global window scroll for 3D WebGL camera + progress bar
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
@@ -81,7 +81,6 @@ export default function App() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [selectedProjectSlug]);
 
-  // Track active chapter via IntersectionObserver (main storytelling mode)
   useEffect(() => {
     if (selectedProject) {
       setActiveChapterId("projects");
@@ -136,7 +135,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-black text-white selection:bg-white selection:text-black">
-      {/* Persistent 3D WebGL Space */}
       <StoryScene3D scrollProgressRef={scrollProgressRef} />
 
       <Layout
@@ -152,7 +150,6 @@ export default function App() {
           />
         ) : (
           <>
-            {/* Chapter 01: Prologue / Hero */}
             <section
               id="home"
               data-chapter="home"
@@ -161,20 +158,18 @@ export default function App() {
               <HomePage onExplore={() => handleNavClick("about")} />
             </section>
 
-            {/* Chapter 02: About */}
             <StoryChapter
               id="about"
               chapterNumber="Chapter 02"
-              chapterLabel="Philosophy & Focus"
+              chapterLabel={t.chapters.about.label}
             >
               <AboutPage />
             </StoryChapter>
 
-            {/* Chapter 03: Education & Experience */}
             <StoryChapter
               id="journey"
               chapterNumber="Chapter 03"
-              chapterLabel="Education & Experience"
+              chapterLabel={t.chapters.journey.label}
             >
               <div className="space-y-16">
                 <EducationPage />
@@ -182,29 +177,26 @@ export default function App() {
               </div>
             </StoryChapter>
 
-            {/* Chapter 04: Skills */}
             <StoryChapter
               id="skills"
               chapterNumber="Chapter 04"
-              chapterLabel="Engineering Stack"
+              chapterLabel={t.chapters.skills.label}
             >
               <SkillsPage />
             </StoryChapter>
 
-            {/* Chapter 05: Projects */}
             <StoryChapter
               id="projects"
               chapterNumber="Chapter 05"
-              chapterLabel="Selected Works (GitHub Timeline)"
+              chapterLabel={t.chapters.projects.label}
             >
               <ProjectsPage onSelectProject={handleSelectProject} />
             </StoryChapter>
 
-            {/* Chapter 06: Contact */}
             <StoryChapter
               id="contact"
               chapterNumber="Chapter 06"
-              chapterLabel="Connect"
+              chapterLabel={t.chapters.contact.label}
               className="pb-28"
             >
               <ContactPage />

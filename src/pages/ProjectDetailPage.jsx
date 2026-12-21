@@ -2,6 +2,8 @@
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { TiltCard3D } from "../components/TiltCard3D";
+import { getLocalizedProject } from "../data/projectsData";
+import { useLanguage } from "../context/LanguageContext";
 
 const GithubIcon = () => (
   <svg
@@ -15,12 +17,21 @@ const GithubIcon = () => (
   </svg>
 );
 
-export const ProjectDetailPage = ({ project, onBack }) => {
+export const ProjectDetailPage = ({ project: rawProject, onBack }) => {
+  const { lang, t } = useLanguage();
+  const project = getLocalizedProject(rawProject, lang);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [project.slug]);
 
   const { docs } = project;
+  const statusText =
+    project.statusKey === "inProgress"
+      ? t.projects.statusInProgress
+      : project.statusKey === "active"
+      ? t.projects.statusActive
+      : null;
 
   return (
     <motion.article
@@ -35,7 +46,7 @@ export const ProjectDetailPage = ({ project, onBack }) => {
           onClick={onBack}
           className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-300 hover:text-white border border-zinc-800 hover:border-white bg-zinc-950/90 px-3.5 py-2 rounded-md transition-colors"
         >
-          <span aria-hidden="true">←</span> Quay lại Timeline Dự án
+          <span aria-hidden="true">←</span> {t.projects.backToTimeline}
         </button>
 
         <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
@@ -54,9 +65,9 @@ export const ProjectDetailPage = ({ project, onBack }) => {
           <span className="text-xs text-zinc-500 font-mono">
             {project.exactDates}
           </span>
-          {project.status && (
+          {statusText && (
             <span className="text-[11px] font-medium px-2.5 py-0.5 rounded border border-zinc-700 text-zinc-200 bg-zinc-900">
-              {project.status}
+              {statusText}
             </span>
           )}
         </div>
@@ -65,7 +76,7 @@ export const ProjectDetailPage = ({ project, onBack }) => {
           {project.title}
         </h1>
         <p className="text-base md:text-lg text-zinc-400 leading-relaxed max-w-3xl">
-          {docs.subtitle || project.subtitle || project.description}
+          {project.subtitle || project.description}
         </p>
 
         {/* Action Links & Tags */}
@@ -101,7 +112,7 @@ export const ProjectDetailPage = ({ project, onBack }) => {
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-zinc-200 text-black px-4 py-2 rounded-md transition-colors"
               >
-                Xem Demo ↗
+                {t.projects.viewDemo}
               </a>
             )}
             {project.downloadUrl && project.downloadUrl !== "#" && (
@@ -111,7 +122,7 @@ export const ProjectDetailPage = ({ project, onBack }) => {
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-zinc-200 text-black px-4 py-2 rounded-md transition-colors"
               >
-                {project.downloadText || "Tải mã nguồn"}
+                {project.downloadText || t.projects.downloadDefault}
               </a>
             )}
           </div>
@@ -137,14 +148,16 @@ export const ProjectDetailPage = ({ project, onBack }) => {
         <section className="bg-zinc-950/90 backdrop-blur-sm border border-zinc-800 rounded-lg p-6 md:p-8">
           <h2 className="text-lg font-semibold text-white mb-3 flex items-center gap-2.5">
             <span className="text-xs font-mono text-zinc-500">01</span>
-            Tổng quan Dự án
+            {t.projects.detailSections.overview}
           </h2>
           <p className="text-sm md:text-base text-zinc-300 leading-relaxed">
             {docs.overview}
           </p>
           {project.testAccount && (
             <div className="mt-4 pt-4 border-t border-zinc-900 flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-zinc-500 font-medium">Tài khoản test:</span>
+              <span className="text-zinc-500 font-medium">
+                {t.projects.testAccountLabel}
+              </span>
               <span className="text-zinc-200 font-mono bg-zinc-900 border border-zinc-800 px-2 py-1 rounded">
                 {project.testAccount}
               </span>
@@ -156,7 +169,7 @@ export const ProjectDetailPage = ({ project, onBack }) => {
         <section className="bg-zinc-950/90 backdrop-blur-sm border border-zinc-800 rounded-lg p-6 md:p-8">
           <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2.5">
             <span className="text-xs font-mono text-zinc-500">02</span>
-            Kiến trúc Hệ thống
+            {t.projects.detailSections.architecture}
           </h2>
           <ul className="space-y-3">
             {docs.architecture.map((item, idx) => (
@@ -175,7 +188,7 @@ export const ProjectDetailPage = ({ project, onBack }) => {
         <section>
           <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2.5">
             <span className="text-xs font-mono text-zinc-500">03</span>
-            Phân hệ &amp; Chức năng Chính
+            {t.projects.detailSections.modules}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {docs.modules.map((mod) => (
@@ -197,7 +210,7 @@ export const ProjectDetailPage = ({ project, onBack }) => {
         <section className="bg-zinc-950/90 backdrop-blur-sm border border-zinc-800 rounded-lg p-6 md:p-8">
           <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2.5">
             <span className="text-xs font-mono text-zinc-500">04</span>
-            Điểm nhấn Kỹ thuật
+            {t.projects.detailSections.highlights}
           </h2>
           <ul className="space-y-3">
             {docs.highlights.map((item, idx) => (
@@ -218,7 +231,7 @@ export const ProjectDetailPage = ({ project, onBack }) => {
         <section className="bg-zinc-950/90 backdrop-blur-sm border border-zinc-800 rounded-lg p-6 md:p-8">
           <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2.5">
             <span className="text-xs font-mono text-zinc-500">05</span>
-            Công nghệ Sử dụng (Tech Stack)
+            {t.projects.detailSections.techStack}
           </h2>
           <div className="divide-y divide-zinc-900 border border-zinc-900 rounded-md overflow-hidden">
             {docs.techStack.map((row) => (
@@ -236,18 +249,17 @@ export const ProjectDetailPage = ({ project, onBack }) => {
         </section>
 
         {/* 6. Source Markdown Files on GitHub */}
-        {docs.sourceDocs?.length > 0 && (
+        {project.sourceDocs?.length > 0 && (
           <section className="bg-zinc-950/90 backdrop-blur-sm border border-zinc-800 rounded-lg p-6 md:p-8">
             <h2 className="text-lg font-semibold text-white mb-2 flex items-center gap-2.5">
               <span className="text-xs font-mono text-zinc-500">06</span>
-              Tài liệu Gốc (.md) trên GitHub
+              {t.projects.detailSections.sourceDocs}
             </h2>
             <p className="text-xs text-zinc-500 mb-4">
-              Nội dung trang này được tổng hợp trực tiếp từ các tài liệu kỹ
-              thuật trong repository:
+              {t.projects.detailSections.sourceDocsDesc}
             </p>
             <div className="flex flex-wrap gap-2">
-              {docs.sourceDocs.map((doc) => (
+              {project.sourceDocs.map((doc) => (
                 <a
                   key={doc.url}
                   href={doc.url}

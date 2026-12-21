@@ -4,8 +4,11 @@ import { motion } from "framer-motion";
 import { Typewriter } from "../components/Typewriter";
 import { images } from "../assets";
 import PersonalIfnormation from "../data/personalInfo.js";
+import { useLanguage } from "../context/LanguageContext";
 
 export const HomePage = ({ onExplore }) => {
+  const { t } = useLanguage();
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -25,8 +28,12 @@ export const HomePage = ({ onExplore }) => {
         <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.2em] text-zinc-400 mb-3">
           <span className="text-white font-semibold">Chapter 01</span>
           <span className="w-6 h-[1px] bg-zinc-700" />
-          <span>Prologue</span>
+          <span>{t.chapters.home.label}</span>
         </div>
+
+        <p className="text-sm font-mono text-zinc-400 mb-1">
+          {t.home.greeting}
+        </p>
 
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white my-2">
           {PersonalIfnormation.name}
@@ -44,9 +51,7 @@ export const HomePage = ({ onExplore }) => {
         </h2>
 
         <p className="text-zinc-300 mt-5 text-base md:text-lg leading-relaxed">
-          Sinh viên năm 3 ngành Công nghệ Thông tin (CNPM) tại Đại học Công
-          Thương TPHCM (HUIT). Tập trung xây dựng hệ thống phần mềm quản trị
-          (ERP/POS), backend hiệu năng cao và tự động hóa quy trình vận hành.
+          {t.home.bio}
         </p>
 
         {onExplore && (
@@ -55,7 +60,7 @@ export const HomePage = ({ onExplore }) => {
               onClick={onExplore}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition-colors"
             >
-              Khám phá hành trình
+              {t.home.exploreBtn}
               <span aria-hidden="true">↓</span>
             </button>
             <a
@@ -64,7 +69,7 @@ export const HomePage = ({ onExplore }) => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-zinc-700 text-zinc-200 text-sm font-medium hover:border-white hover:text-white transition-colors bg-black/50 backdrop-blur-sm"
             >
-              GitHub Profile
+              {t.home.githubBtn}
             </a>
           </div>
         )}
